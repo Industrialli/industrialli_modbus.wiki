@@ -1,5 +1,5 @@
 ### Diagrama de classe
-Diagrama de classe básico contendo apenas os métodos principais. Está biblioteca foi estruturada da seguinte forma: a classe industrialli_modbus é responsável pela manipulação dos registradores, as classes industrialli_client e industrualli_server são responsáveis por processar a PDU, que é genérica para todas as variações do protocolo modbus, por fim, as classes industrialli_modbus_tcp_* e industrialli_modbus_rtu_* são responsáveis pela manipulação da ADU, que é específica para cada variação do protocolo modbus. 
+Diagrama de classe básico contendo apenas os métodos principais. Está biblioteca foi estruturada da seguinte forma: a classe modbus é responsável pela manipulação dos registradores, as classes client e server são responsáveis por processar a PDU, que é genérica para todas as variações do protocolo modbus, por fim, as classes modbus_tcp_client, modbus_tcp_server, modbus_rtu_client e modbus_rtu_server são responsáveis pela manipulação da ADU, que é específica para cada variação do protocolo modbus. 
 
 <p align="center">
   <img src="https://github.com/Industrialli/industrialli_modbus/blob/Arduino/class_diagram.png" />
