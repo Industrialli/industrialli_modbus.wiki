@@ -1,5 +1,5 @@
 ### Diagrama de classe
-Diagrama de classe básico contendo apenas os métodos principais. As classes se encontram no diretório includes/ e seus métodos no diretório src/.
+Diagrama de classe básico contendo apenas os métodos principais. Está biblioteca foi estruturada da seguinte forma: a classe industrialli_modbus é responsável pela manipulação dos registradores, as classes industrialli_client e industrualli_server são responsáveis por processar a PDU, que é genérica para todas as variações do protocolo modbus, por fim, as classes industrialli_modbus_tcp_* e industrialli_modbus_rtu_* são responsáveis pela manipulação da ADU, que é específica para cada variação do protocolo modbus. 
 
 <p align="center">
   <img src="https://github.com/Industrialli/industrialli_modbus/blob/Arduino/class_diagram.png" />
