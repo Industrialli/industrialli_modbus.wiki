@@ -591,4 +591,325 @@ Retorna o código da ultima exceção recebida pelo servidor.
 </details>
 
 ### industrialli_modbus_rtu_client.h
+
+<details>
+<summary>clear_rx_buffer</summary>
+
+Limpa o buffer de recebimento.
+
+**Parâmetros:** void
+
+**Retorno:** void
+</details>
+
+<details>
+<summary>crc</summary>
+
+Calcula o valor do CRC (Cyclic Redundancy Check) do frame.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+- uint8_t *_pdu: ponteiro para a PDU (Protocol Data Unit)  
+- uint8_t _pdu_size: tamanho da PDU
+
+**Retorno:**  uint16_t: valor do CRC
+</details>
+
+<details>
+<summary>send_request</summary>
+
+Envia o frame de requisição para o servidor destino.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+
+**Retorno:** void
+</details>
+
+<details>
+<summary>receive_response</summary>
+
+Realiza a leitura de uma resposta a uma requisição do servidor.
+
+**Parâmetros:** void
+
+**Retorno:** bool: true se o frame estiver correto, ou false se o frame estiver corrompido.
+</details>
+
+<details>
+<summary>Industrialli_Modbus_RTU_Client</summary>
+
+Configura a comunicação serial.
+
+**Parâmetros:**  
+- HardwareSerial *_serial: objeto serial para comunicação
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>begin</summary>
+
+Inicializa o cliente modbus rtu.
+
+**Parâmetros:** void
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>end</summary>
+
+Finaliza o client modbus (libera memória).
+
+**Parâmetros:** void
+
+**Retorno:** void
+</details>
+
+<details>
+<summary>read_coils</summary>
+
+Envia uma requisição de leitura de registradores do tipo status coils em um servidor.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+- uint16_t _starting_address: endereço inicial dos coils  
+- uint16_t _quantity_of_coils: número de coils a serem lidos
+
+**Retorno:** void
+</details>
+
+<details>
+<summary>read_input_coils</summary>
+
+Envia uma requisição de leitura de registradores do tipo input coils em um servidor.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+- uint16_t _starting_address: endereço inicial coils  
+- uint16_t _quantity_of_coils: número de coils a serem lidos
+
+**Retorno:** void
+</details>
+
+<details>
+<summary>read_holding_registers</summary>
+
+Envia uma requisição de leitura de registradores do tipo holding em um servidor.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+- uint16_t _starting_address: endereço inicial dos registradores
+- uint16_t _quantity_of_registers: número de registradores a serem lidos
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>read_input_registers</summary>
+
+Envia uma requisição de leitura de registradores do tipo input em um servidor.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+- uint16_t _starting_address: endereço inicial dos registradores 
+- uint16_t _quantity_of_registers: número de registradores a serem lidos
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>write_single_coil</summary>
+
+Envia uma requisição de escrita de um unico registrador do tipo status coil em um servidor.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+- uint16_t _coil_address: endereço do coil a ser escrito  
+- bool _value: valor a ser escrito no coil
+
+**Retorno:**  void
+</details>
+
+<details>Envia uma requisição de escrita de um unico registrador do tipo holding em um servidor.
+<summary>write_single_register</summary>
+
+Envia uma requisição de escrita de um unico registrador do tipo holding em um servidor.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+- uint16_t _register_address: endereço do registrador a ser escrito  
+- uint16_t _value: valor a ser escrito no registrador
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>write_multiple_coils</summary>
+
+Envia uma requisição de escrita de registradores do tipo status coil em um servidor.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino
+- uint16_t _starting_address: endereço inicial dos coils  
+- uint8_t* _values: valores dos coils a serem escritos  
+- uint16_t _quantity_of_coils: quantidade de coils a serem escritos
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>write_multiple_registers</summary>
+
+Envia uma requisição de escrita de registradores do tipo holding em um servidor.
+
+**Parâmetros:**  
+- uint8_t _address: endereço do servidor destino  
+- uint16_t _starting_address: endereço inicial dos registradores  
+- uint16_t* _values: valores dos registradores a serem escritos  
+- uint16_t _quantity_of_registers: quantidade de registradores a serem escritos
+
+**Retorno:** void
+</details>
+
 ### industrialli_modbus_tcp_client.h
+
+<details>
+<summary>send_request</summary>
+
+Envia o frame de requisição para o servidor destino.
+
+**Parâmetros:** void
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>receive_response</summary>
+
+Realiza a leitura de um frame de resposta a uma requisição do servidor.
+
+**Parâmetros:** void
+
+**Retorno:** bool: true se o frame estiver correto, false se estiver corrompido.
+</details>
+
+<details>
+<summary>begin</summary>
+
+Inicializa o cliente modbus tcp.
+
+**Parâmetros:**  
+- EthernetClient *_client: ponteiro para o cliente Ethernet
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>end</summary>
+
+Finaliza o cliente modbus tcp.
+
+**Parâmetros:** void
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>read_coils</summary>
+
+Envia uma requisição de leitura de registradores do tipo status coils em um servidor.
+
+**Parâmetros:**
+- uint16_t _starting_address: endereço inicial dos coils  
+- uint16_t _quantity_of_coils: número de coils a serem lidos
+
+**Retorno:** void
+</details>
+
+<details>
+<summary>read_input_coils</summary>
+
+Envia uma requisição de leitura de registradores do tipo input coils em um servidor.
+
+**Parâmetros:**
+- uint16_t _starting_address: endereço inicial coils  
+- uint16_t _quantity_of_coils: número de coils a serem lidos
+
+**Retorno:** void
+</details>
+
+<details>
+<summary>read_holding_registers</summary>
+
+Envia uma requisição de leitura de registradores do tipo holding em um servidor.
+
+**Parâmetros:** 
+- uint16_t _starting_address: endereço inicial dos registradores
+- uint16_t _quantity_of_registers: número de registradores a serem lidos
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>read_input_registers</summary>
+
+Envia uma requisição de leitura de registradores do tipo input em um servidor.
+
+**Parâmetros:** 
+- uint16_t _starting_address: endereço inicial dos registradores 
+- uint16_t _quantity_of_registers: número de registradores a serem lidos
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>write_single_coil</summary>
+
+Envia uma requisição de escrita de um unico registrador do tipo status coil em um servidor.
+
+**Parâmetros:** 
+- uint16_t _coil_address: endereço do coil a ser escrito  
+- bool _value: valor a ser escrito no coil
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>write_single_register</summary>
+
+Envia uma requisição de escrita de um unico registrador do tipo holding em um servidor.
+
+**Parâmetros:** 
+- uint16_t _register_address: endereço do registrador a ser escrito  
+- uint16_t _value: valor a ser escrito no registrador
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>write_multiple_coils</summary>
+
+Envia uma requisição de escrita de registradores do tipo status coil em um servidor.
+
+**Parâmetros:** 
+- uint16_t _starting_address: endereço inicial dos coils  
+- uint8_t* _values: valores dos coils a serem escritos  
+- uint16_t _quantity_of_coils: quantidade de coils a serem escritos
+
+**Retorno:**  void
+</details>
+
+<details>
+<summary>write_multiple_registers</summary>
+
+Envia uma requisição de escrita de registradores do tipo holding em um servidor.
+
+**Parâmetros:** 
+- uint16_t _starting_address: endereço inicial dos registradores  
+- uint16_t* _values: valores dos registradores a serem escritos  
+- uint16_t _quantity_of_registers: quantidade de registradores a serem escritos
+
+**Retorno:** void
+</details>
